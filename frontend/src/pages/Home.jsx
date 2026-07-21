@@ -1,39 +1,13 @@
-import Navbar from "../components/Navbar";
+import Hero from "../components/Hero";
+import About from "../components/About";
+import Features from "../components/Features";
 
 function Home() {
   return (
     <>
-      <Navbar />
-
-      <div
-        style={{
-          textAlign: "center",
-          padding: "80px",
-        }}
-      >
-        <h1>NGO AI HUB</h1>
-
-        <h2>AI Powered NGO Management System</h2>
-
-        <p>
-          Connecting NGOs, Volunteers and Donors through Artificial
-          Intelligence.
-        </p>
-
-        <br />
-
-        <a href="/register-ngo">
-
-            <button>
-                Register NGO
-           </button>
- 
-        </a>
-
-        <button>
-          Become Volunteer
-        </button>
-      </div>
+      <Hero />
+      <About />
+      <Features />
     </>
   );
 }

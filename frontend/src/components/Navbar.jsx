@@ -1,44 +1,49 @@
+import { useState } from "react";
+import { Link, NavLink } from "react-router-dom";
+import { FaHandsHelping, FaBars, FaTimes } from "react-icons/fa";
+
 function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
-    <nav
-      style={{
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        padding: "20px 50px",
-        backgroundColor: "#1f2937",
-        color: "white",
-      }}
-    >
-      <h2>NGO AI HUB</h2>
+    <header className="navbar">
+      <div className="logo">
+        <FaHandsHelping className="logo-icon" />
+        <Link to="/" className="brand">
+          NGO AI HUB
+        </Link>
+      </div>
 
-      <div style={{ display: "flex", gap: "20px" }}>
-        <a href="#" style={{ color: "white", textDecoration: "none" }}>
+      <button
+        className="nav-toggle"
+        onClick={() => setMenuOpen((current) => !current)}
+        aria-label={menuOpen ? "Close navigation" : "Open navigation"}
+      >
+        {menuOpen ? <FaTimes /> : <FaBars />}
+      </button>
+
+      <nav className={`nav-links ${menuOpen ? "open" : ""}`}>
+        <NavLink to="/" onClick={() => setMenuOpen(false)}>
           Home
-        </a>
-
-        <a href="#" style={{ color: "white", textDecoration: "none" }}>
+        </NavLink>
+        <NavLink to="/ngos" onClick={() => setMenuOpen(false)}>
           NGOs
-        </a>
-
-        <a href="#" style={{ color: "white", textDecoration: "none" }}>
-          Events
-        </a>
-
-        <a href="#" style={{ color: "white", textDecoration: "none" }}>
+        </NavLink>
+        <NavLink to="/dashboard" onClick={() => setMenuOpen(false)}>
+          Dashboard
+        </NavLink>
+        <NavLink to="/volunteers" onClick={() => setMenuOpen(false)}>
           Volunteers
-        </a>
+        </NavLink>
+        <NavLink to="/login" onClick={() => setMenuOpen(false)}>
+          Login
+        </NavLink>
+      </nav>
 
-        <a href="#" style={{ color: "white", textDecoration: "none" }}>
-          About
-        </a>
-      </div>
-
-      <div>
-        <button style={{ marginRight: "10px" }}>Login</button>
-        <button>Register</button>
-      </div>
-    </nav>
+      <Link to="/register-ngo" className="register-btn">
+        Register NGO
+      </Link>
+    </header>
   );
 }
 
